@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Echoes of The Green 🌿</title>
+
+  <!-- Google font for banner (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --banner-green:#1f8a2e;
+      --accent:#1f8a2e;
+    }
+    body{
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin:0;
+      background:#f6fbf6;
+      color:#111;
+      line-height:1.45;
+      padding:24px;
+    }
+
+    /* Banner */
+    header.banner{
+      text-align:center;
+      padding:28px 12px;
+      margin-bottom:18px;
+      background: linear-gradient(180deg, rgba(31,138,46,0.06), rgba(255,255,255,0));
+      border-radius:12px;
+      box-shadow: 0 6px 18px rgba(31,138,46,0.06);
+    }
+    h1.site-title{
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight:700;
+      color:var(--banner-green);
+      margin:0;
+      font-size:44px;
+      letter-spacing:0.5px;
+      text-shadow: 0 2px 0 rgba(0,0,0,0.03);
+    }
+    h1.site-title .leaf{ margin-left:8px; font-size:34px; vertical-align:middle; }
+
+    /* Instruction area */
+    .instructions{
+      max-width:900px;
+      margin: 14px auto;
+      padding:16px 20px;
+      background: #fff;
+      border-radius:10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+    }
+    .instructions h2{
+      color:#c80000; /* red */
+      font-weight:700;
+      text-transform:uppercase;
+      margin:0 0 8px 0;
+      font-size:18px;
+      letter-spacing:1px;
+    }
+    .instructions ol{
+      margin:8px 0 0 20px;
+      color:#000;
+      font-family: "Times New Roman", Times, serif;
+      font-size:15px;
+    }
+    .instructions ol li{
+      margin:8px 0;
+    }
+
+    /* Controls */
+    .controls{
+      max-width:900px;
+      margin:18px auto;
+      padding:18px;
+      background:#fff;
+      border-radius:10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+    }
+    .controls label{
+      display:block;
+      font-weight:600;
+      margin-bottom:8px;
+      color:#333;
+    }
+    select#plantSelect{
+      width:100%;
+      padding:10px 12px;
+      font-size:15px;
+      border-radius:8px;
+      border:1px solid #ddd;
+      background:linear-gradient(#fff, #fbfffb);
+    }
+    .btn-row{
+      margin-top:12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    button#selectBtn{
+      padding:10px 16px;
+      border-radius:8px;
+      border: none;
+      background:var(--accent);
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 6px 14px rgba(31,138,46,0.12);
+    }
+    button#selectBtn:active{ transform: translateY(1px); }
+    .result{
+      margin-left:12px;
+      font-weight:700;
+      font-size:15px;
+    }
+
+    /* Display block for selected plant */
+    .display-card{
+      max-width:900px;
+      margin:16px auto;
+      padding:16px;
+      background:#fcfff9;
+      border-radius:10px;
+      border:1px dashed rgba(31,138,46,0.12);
+      color:#0f3f11;
+      font-weight:700;
+    }
+
+    footer{
+      max-width:900px;
+      margin:20px auto;
+      color:#555;
+      font-size:13px;
+      text-align:center;
+    }
+
+    @media (min-width:900px){
+      .controls { display:block; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="banner" role="banner">
+    <h1 class="site-title">Echoes of The Green<span class="leaf">🌿</span></h1>
+  </header>
+
+  <main>
+    <section class="instructions" aria-labelledby="instr-title">
+      <h2 id="instr-title">INSTRUCTION</h2>
+      <ol>
+        <li>This website helps you calibrate your automatic pot irrigation system for the type of plant you have.</li>
+        <li>Search for your plant’s name in the drop-down menu and select it.</li>
+        <li>You will receive a number between 1–10.</li>
+        <li>Using the push-button on the automatic pot irrigation system, set the device to the number you received.</li>
+        <li>Congratulations — your system is now calibrated to water your plant according to its specifications.</li>
+      </ol>
+    </section>
+
+    <section class="controls" aria-labelledby="search-title">
+      <label id="search-title" for="plantSelect">Search for plants</label>
+
+      <select id="plantSelect" aria-label="Select a plant">
+        <!-- Options: plant display only (no numeric prefix). Value stores the calibration score. -->
+        <option value="">-- Choose your plant --</option>
+        <option value="6">Tulsi (तुलसी, Tulsi)</option>
+        <option value="7">Lemon (नींबू, Nimbu — dwarf pot lemon)</option>
+        <option value="4">Money plant (Pothos) (मनी प्लांट / पोटोस्)</option>
+        <option value="2">Aloe vera (घृतकुमारी, Ghritkumari)</option>
+        <option value="2">Snake plant (साँप पौधा)</option>
+        <option value="7">Peace lily (शांतिपत्‌री)</option>
+        <option value="4">Spider plant (स्पाइडर प्लांट)</option>
+        <option value="2">ZZ plant (ज़ज़ प्लांट)</option>
+        <option value="3">Jade plant (क्रास्सुला / जेड प्लांट)</option>
+        <option value="4">Rubber plant (Ficus) (रबर/फिक्स)</option>
+        <option value="5">Fiddle leaf fig (फिडल फिग)</option>
+        <option value="4">Pothos (variegated)</option>
+        <option value="4">Philodendron (heartleaf)</option>
+        <option value="5">Monstera (Swiss cheese plant)</option>
+        <option value="5">Areca palm (potted)</option>
+        <option value="9">Boston fern (बोस्टन फर्न)</option>
+        <option value="9">Maidenhair fern (अडिएन्टम / मेलफरन)</option>
+        <option value="8">Bird’s nest fern</option>
+        <option value="6">Asparagus fern</option>
+        <option value="7">Moneywort (Lysimachia, pot variety)</option>
+        <option value="6">Hibiscus (गुडहल)</option>
+        <option value="6">Jasmine (Mogra) (मोगरा)</option>
+        <option value="8">Gardenia</option>
+        <option value="6">Geranium (Pelargonium) (गेरैनियम)</option>
+        <option value="5">Marigold (गेंदे / गेंदा)</option>
+        <option value="6">Rose (potted) (गुल)</option>
+        <option value="4">Bougainvillea (container)</option>
+        <option value="6">Begonia (flowering)</option>
+        <option value="6">Begonia (rex)</option>
+        <option value="8">Calathea (Goeppertia)</option>
+        <option value="7">Prayer plant (Maranta)</option>
+        <option value="7">Anthurium</option>
+        <option value="6">Orchids (Phalaenopsis)</option>
+        <option value="5">Cymbidium / Cattleya (orchid types)</option>
+        <option value="6">Bromeliad (Guzmania)</option>
+        <option value="3">Tillandsia (air plant)</option>
+        <option value="3">Hoya (wax plant)</option>
+        <option value="3">Hoya carnosa</option>
+        <option value="3">Kalanchoe</option>
+        <option value="2">Echeveria (rosette succulent)</option>
+        <option value="3">Sedum (potted)</option>
+        <option value="2">Haworthia</option>
+        <option value="2">Crassula (various)</option>
+        <option value="5">Oxalis</option>
+        <option value="5">Tradescantia (wandering jew)</option>
+        <option value="6">Coleus (potted)</option>
+        <option value="4">Pilea (Chinese money plant)</option>
+        <option value="4">Peperomia (various)</option>
+        <option value="4">Rubber tree (Ficus elastica)</option>
+        <option value="4">Ficus benjamina (weeping fig)</option>
+        <option value="5">Ficus microcarpa (ginseng ficus)</option>
+        <option value="7">Dwarf citrus (calamondin)</option>
+        <option value="5">Curry leaf (कड़ी पत्ता / Kari Patta)</option>
+        <option value="8">Coriander (potted) (धनिया, Dhaniya)</option>
+        <option value="9">Mint (पुदीना, Pudina)</option>
+        <option value="6">Basil (common sweet basil)</option>
+        <option value="6">Lemon basil (Lemon Tulsi) (लेमन तुलसी)</option>
+        <option value="3">Rosemary (रोज़मेरी)</option>
+        <option value="3">Thyme (potted)</option>
+        <option value="3">Oregano (potted)</option>
+        <option value="4">Sage (potted)</option>
+        <option value="4">Bay leaf (तेजपत्ता)</option>
+        <option value="9">Mint varieties (creeping)</option>
+        <option value="8">Lemongrass (potted)</option>
+        <option value="6">Curry herb (varieties)</option>
+        <option value="7">Dill (potted)</option>
+        <option value="7">Parsley (potted)</option>
+        <option value="9">Tomato (dwarf container)</option>
+        <option value="7">Chilli (potted)</option>
+        <option value="7">Capsicum / peppers (potted)</option>
+        <option value="7">Strawberry (pots)</option>
+        <option value="8">Spinach (pot)</option>
+        <option value="8">Lettuce (pots)</option>
+        <option value="7">Fenugreek (methi, potted) (मेथी)</option>
+        <option value="6">Drumstick (young potted moringa)</option>
+        <option value="7">Basil (Thai)</option>
+        <option value="4">Money plant (Scindapsus pictus)</option>
+        <option value="4">Devil’s Ivy (golden pothos)</option>
+        <option value="5">Philodendron (split-leaf)</option>
+        <option value="4">Syngonium (arrowhead plant)</option>
+        <option value="4">Schefflera (umbrella plant)</option>
+        <option value="5">Croton</option>
+        <option value="3">Dracaena marginata</option>
+        <option value="3">Dracaena fragrans (corn plant)</option>
+        <option value="4">Nandina (dwarf heavenly bamboo in pot)</option>
+        <option value="5">Dwarf palm (various)</option>
+        <option value="6">Jasmine (Arabian jasmine) (जस्मिन / चमेली)</option>
+        <option value="5">Champa (Plumeria) (चम्पा)</option>
+        <option value="4">Nerium (oleander in pot)</option>
+        <option value="5">Murraya (orange jasmine)</option>
+        <option value="5">Ixora (potted)</option>
+        <option value="5">Lantana (container)</option>
+        <option value="6">Jasmine sambac (Mogra)</option>
+        <option value="6">Stephanotis (Madagascar jasmine)</option>
+        <option value="3">Crown of thorns (Euphorbia milii)</option>
+        <option value="3">Desert rose (Adenium)</option>
+        <option value="4">Plumeria (Frangipani)</option>
+        <option value="5">Tecoma (trumpet vine, potted)</option>
+        <option value="6">Dwarf pomegranate (Punica)</option>
+        <option value="5">Fig (Ficus) small pot</option>
+        <option value="9">Hydrangea (container)</option>
+        <option value="8">Azalea (potted)</option>
+        <option value="8">Camellia (pot)</option>
+        <option value="8">Rhododendron (container)</option>
+        <option value="6">Magnolia (dwarf)</option>
+        <option value="7">Garden dahlia (pot)</option>
+        <option value="6">Gladiolus (potted bulbs)</option>
+        <option value="6">Lilies (pot)</option>
+        <option value="6">Amaryllis (Hippeastrum)</option>
+        <option value="6">Cyclamen (potted)</option>
+        <option value="6">Streptocarpus</option>
+        <option value="7">African violet (अफ्रीकन वायलेट)</option>
+        <option value="6">Polka dot plant (Hypoestes)</option>
+        <option value="5">Nematanthus (goldfish plant)</option>
+        <option value="6">Lipstick plant (Aeschynanthus)</option>
+        <option value="6">Episcia (flame violet)</option>
+        <option value="6">Sinningia (gloxinia)</option>
+        <option value="4">Kalanchoe blossfeldiana</option>
+        <option value="6">Rex begonias</option>
+        <option value="5">Wax begonia</option>
+        <option value="6">Impatiens (balsam)</option>
+        <option value="7">Fuchsia (hanging pot)</option>
+        <option value="7">Petunia (container)</option>
+        <option value="6">Salvia (container)</option>
+        <option value="6">Gerbera (pot)</option>
+        <option value="7">Maranta (prayer plant)</option>
+        <option value="7">Caladium</option>
+        <option value="7">Canna (potted)</option>
+        <option value="7">Dahlia (potted)</option>
+        <option value="6">Zinnia (container)</option>
+        <option value="6">Chrysanthemum (potted mums)</option>
+        <option value="6">Ranunculus (pots)</option>
+        <option value="7">Primrose (potted)</option>
+        <option value="6">Pansy (pots)</option>
+        <option value="6">Snapdragons (pots)</option>
+        <option value="6">Verbena (pots/hanging)</option>
+        <option value="7">Lobelia (hanging)</option>
+        <option value="6">Alyssum (pots)</option>
+        <option value="9">Nepenthes (pitcher plant)</option>
+        <option value="9">Drosera (sundew)</option>
+        <option value="8">Venus flytrap (Dionaea)</option>
+        <option value="8">Sarracenia (pitcher)</option>
+        <option value="9">Carnivorous plant mixes</option>
+        <option value="3">Air plants (Tillandsia)</option>
+        <option value="3">Spanish moss (hanging)</option>
+        <option value="6">Vanilla (potted vine)</option>
+        <option value="5">Clivia</option>
+        <option value="5">Tulip bulbs in pots</option>
+        <option value="6">Narcissus / daffodil (pots)</option>
+        <option value="6">Hyacinth (pot)</option>
+        <option value="6">Amaranthus (potted)</option>
+        <option value="6">Pomegranate dwarf</option>
+        <option value="5">Curry leaf (again)</option>
+        <option value="6">Mint (varieties)</option>
+        <option value="8">Coriander (again)</option>
+        <option value="7">Ginger (potted)</option>
+        <option value="7">Turmeric (potted)</option>
+        <option value="7">Cardamom (potted)</option>
+        <option value="7">Coffee plant</option>
+        <option value="7">Pepper vine (black pepper small pot)</option>
+        <option value="6">Betel vine (pothos type)</option>
+        <option value="9">Banana dwarf (potted)</option>
+        <option value="8">Papaya dwarf</option>
+        <option value="6">Guava dwarf in pot</option>
+        <option value="6">Sapota / chikoo (dwarf pot)</option>
+        <option value="3">Neem (young pot) (नीम)</option>
+        <option value="6">Mango (dwarf rootstock)</option>
+        <option value="7">Jackfruit dwarf</option>
+        <option value="6">Custard apple dwarf</option>
+        <option value="7">Lime (kagzi/lime)</option>
+        <option value="7">Orange (dwarf)</option>
+        <option value="7">Kumquat</option>
+        <option value="4">Money plant var. philodendron</option>
+        <option value="4">Pothos neon</option>
+        <option value="4">Scindapsus (satin pothos)</option>
+        <option value="4">Syngonium (variegated)</option>
+        <option value="5">Monstera obliqua (rare pot)</option>
+        <option value="7">Alocasia (elephant ear)</option>
+        <option value="7">Colocasia (small pots)</option>
+        <option value="8">Ctenanthe</option>
+        <option value="8">Fittonia (nerve plant)</option>
+      </select>
+
+      <div class="btn-row">
+        <button id="selectBtn" type="button">Select</button>
+        <div class="result" id="quickResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="display-card" id="displayCard" aria-live="polite" style="display:none;">
+      <div id="displayPlant">PLANT: <span id="plantName">—</span></div>
+      <div style="margin-top:8px;">CALIBRATION NUMBER <span id="plantNumber">—</span>.</div>
+    </section>
+
+    <footer>
+      Tip: open this file locally to test (double click the saved file) or host on GitHub Pages to make it live.
+    </footer>
+  </main>
+
+  <script>
+    // Javascript: read selection and display plant name + calibration number.
+    (function(){
+      const select = document.getElementById('plantSelect');
+      const btn = document.getElementById('selectBtn');
+      const displayCard = document.getElementById('displayCard');
+      const plantNameEl = document.getElementById('plantName');
+      const plantNumberEl = document.getElementById('plantNumber');
+      const quickResult = document.getElementById('quickResult');
+
+      function tidyLabel(option){
+        // label = option.textContent (display text)
+        return option ? option.textContent.trim() : '';
+      }
+
+      btn.addEventListener('click', () => {
+        const idx = select.selectedIndex;
+        if(!select.value){
+          quickResult.textContent = 'Please choose a plant from the list.';
+          displayCard.style.display = 'none';
+          return;
+        }
+        quickResult.textContent = '';
+        const option = select.options[idx];
+        const name = tidyLabel(option);
+        const number = select.value;
+        plantNameEl.textContent = name;
+        plantNumberEl.textContent = number;
+        displayCard.style.display = 'block';
+        // smooth scroll to result on small screens
+        displayCard.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+
+      // Optional: show a small quick hint when changing selection
+      select.addEventListener('change', () => {
+        if(select.value) {
+          quickResult.textContent = 'Plant selected — click Select to see calibration number.';
+          setTimeout(()=>{ quickResult.textContent = ''; }, 2500);
+        } else {
+          quickResult.textContent = '';
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
